@@ -1,0 +1,9 @@
+{
+  "pages": 50,
+  "unique_urls": 1000,
+  "duplicates": 0,
+  "reached_end": true,
+  "expected": 1000,
+  "difference": 0,
+  "errors": []
+}
