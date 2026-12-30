@@ -1,0 +1,10 @@
+# Archivos generados, datos y secretos
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+.env
+.env.*
+!.env.example
+data/
+*.pyc
