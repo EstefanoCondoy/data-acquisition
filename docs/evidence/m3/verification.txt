@@ -1,0 +1,27 @@
+M3: evidencia de pruebas locales (2027-01-01)
+Base: main 8a7fa16; rama feature/classical-scraper
+Python 3.14.7
+
+> python -m pytest -q
+.....................                                                    [100%]
+21 passed in 1.00s
+
+Código de salida: 0
+
+Prueba adicional de CLI: M1 con catálogo sintético, registro de M2 simulado con SHA-256 y una ficha tests/fixtures/book.html.
+> python -m src.classical_scraper --manifest <temporal>/urls.csv --crawl-log <temporal>/crawl_log.csv --output <temporal>/books_classical.csv --root <temporal>
+{
+  "rows": 1,
+  "manifest": 1,
+  "missing_acquisition": 0,
+  "complete_rows": 1,
+  "partial_rows": 0,
+  "failed_rows": 0,
+  "field_errors": 0,
+  "document_errors": 0,
+  "duplicate_upc": {},
+  "unlisted_log_ids": 0
+}
+Código de salida: 0
+
+No hubo acceso a la red; no es evidencia de adquisición real de M2 ni revisión independiente.
