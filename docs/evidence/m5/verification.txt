@@ -1,0 +1,79 @@
+M5: evidencia local de pruebas (2027-01-01)
+Rama feature/validation; base main 8a7fa16
+Python 3.14.7
+
+> python -m pytest -v
+============================= test session starts =============================
+platform win32 -- [Python local]
+cachedir: .pytest_cache
+rootdir: [raíz del proyecto]
+plugins: anyio-4.15.1, platformdirs-4.12.4
+collecting ... collected 20 items
+
+tests/test_crawler.py::CrawlerTest::test_cycle_and_failure PASSED        [  5%]
+tests/test_crawler.py::CrawlerTest::test_http_errors_and_non_html PASSED [ 10%]
+tests/test_crawler.py::CrawlerTest::test_http_limit_stops_crawl_and_records_failure PASSED [ 15%]
+tests/test_crawler.py::CrawlerTest::test_initial_scope_is_checked_before_network PASSED [ 20%]
+tests/test_crawler.py::CrawlerTest::test_normalization PASSED            [ 25%]
+tests/test_crawler.py::CrawlerTest::test_pagination_duplicates_and_scope PASSED [ 30%]
+tests/test_crawler.py::CrawlerTest::test_robots_disallow_blocks_request PASSED [ 35%]
+tests/test_crawler.py::CrawlerTest::test_robots_minimum_pause_and_original_bytes PASSED [ 40%]
+tests/test_crawler.py::CrawlerTest::test_unverified_robots_stops_initialization PASSED [ 45%]
+tests/test_validation.py::ValidationTest::test_all_verified_evidence_rate_and_invalid_cost PASSED [ 50%]
+tests/test_validation.py::ValidationTest::test_completeness_is_different_from_accuracy PASSED [ 55%]
+tests/test_validation.py::ValidationTest::test_end_to_end_cli_reports_and_paired_delta PASSED [ 60%]
+tests/test_validation.py::ValidationTest::test_fixed_sample_no_duplicates_or_missing_gold PASSED [ 65%]
+tests/test_validation.py::ValidationTest::test_malformed_csv_and_evidence_have_clear_errors PASSED [ 70%]
+tests/test_validation.py::ValidationTest::test_manual_example_counts_without_dropping_failed_document PASSED [ 75%]
+tests/test_validation.py::ValidationTest::test_normalization_literal_values_and_types PASSED [ 80%]
+tests/test_validation.py::ValidationTest::test_null_null_and_no_latency_is_not_zero PASSED [ 85%]
+tests/test_validation.py::ValidationTest::test_prepare_variants_checks_hashes_and_never_overwrites_original PASSED [ 90%]
+tests/test_validation.py::ValidationTest::test_selection_order_independent_and_distinct PASSED [ 95%]
+tests/test_validation.py::ValidationTest::test_variant_reproducible_and_semantically_preserves_rating PASSED [100%]
+
+============================= 20 passed in 2.38s ==============================
+
+Código de salida: 0
+
+Ejemplo calculado a mano (dos fichas ficticias, 20 comparaciones):
+13 correctos = 6 presentes + 7 nulo/nulo; 4 omisiones, 2 erróneos y 1 inventado.
+Exactitud = 13/20 = 0.65; exactitud presentes = 6/12 = 0.50; completitud = 8/12.
+Resultado real del cálculo sobre fixture sintético:
+{
+  "method": "fixture_simulado",
+  "variant": "original",
+  "field": "ALL",
+  "documents": 2,
+  "evaluated": 20,
+  "correct": 13,
+  "gold_present": 12,
+  "correct_present": 6,
+  "omissions": 4,
+  "wrong": 2,
+  "invented": 1,
+  "accuracy": 0.65,
+  "accuracy_present": 0.5,
+  "completeness_present": 0.6666666666666666,
+  "predicted_nonnull": 9,
+  "evidence_verified": 0,
+  "unsupported": 0,
+  "evidence_unknown": 9,
+  "unsupported_rate": null,
+  "unsupported_rate_verified": null,
+  "execution_errors": 1,
+  "missing_rows": 1,
+  "latency_count": 0,
+  "latency_mean_ms": null,
+  "latency_median_ms": null,
+  "cost_count": 0,
+  "cost_mean_api": null
+}
+
+La prueba de integración verifica generación de CSV, PNG, selección de variantes, manifiesto y diferencia de exactitud. No hay datos reales ni anotaciones humanas: la evaluación real y revisión independiente siguen pendientes.
+
+Comprobación conjunta en una copia temporal de M1 + M3 (2b07f47) + M5, sin modificar las ramas:
+> python -m pytest -q
+................................                                         [100%]
+32 passed in 2.53s
+Código de salida: 0
+No implica que M3 ya esté integrado a main.
